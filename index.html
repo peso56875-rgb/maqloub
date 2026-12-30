@@ -60,6 +60,10 @@
   .plus{color:var(--ink-2);font-weight:700}
   .keycard p{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
   .sample{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+  .sline{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0}
+  .sline .slab{font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+  .sline .mono{font-family:ui-monospace,Consolas,monospace;font-weight:700;direction:ltr;font-size:15px}
+  .sline .arw{font-weight:800;font-size:17px;color:var(--ink)}
   .sample b{font-family:ui-monospace,Consolas,monospace;font-weight:700;direction:ltr;display:inline-block}
   .arrow{color:var(--orange);font-weight:800;margin:0 6px}
   /* sections */
@@ -155,7 +159,8 @@
       </div>
       <p>حدد النص الأول، وبعدين اضغط الاختصار. غلطت في حاجة؟ <code>Ctrl+Z</code> بيرجّع التحويل.</p>
       <div class="sample">
-        <b>hdi uhwlm lwv</b><span class="arrow">←</span><b style="font-family:inherit;direction:rtl">ايه عاصمة مصر</b>
+        <div class="sline"><span class="slab">كتبت</span><b class="mono">hdi uhwlm lwv</b></div>
+        <div class="sline"><span class="slab">بقى</span><b class="arw">ايه عاصمة مصر</b></div>
       </div>
     </aside>
   </div>
@@ -220,6 +225,7 @@
     <h3>حمّل مقلوب</h3>
     <p>ملف واحد · 2,608,128 بايت · ويندوز 10/11 · مجاني بالكامل</p>
     <div class="hash">SHA-256: <span>3732b98acd3cd1df4f3a0835c94731e001beefa5c402ec275a40defdca5174d2</span></div>
+    <p style="margin:10px 0 0;font-size:13px"><a href="https://github.com/peso56875-rgb/maqloub/releases/latest" style="color:#c9c2b2">أو نزّله من صفحة الإصدار على GitHub</a></p>
   </div>
   <a class="btn" href="Maqloub.exe" download>حمّل Maqloub.exe</a>
 </div></div>
