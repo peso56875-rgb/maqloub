@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقلوب — الكلام اللي كتبته بالغلط يرجع عربي صح</title>
+<meta name="description" content="مقلوب: أداة ويندوز تحوّل الكلام اللي اتكتب على كيبورد إنجليزي وهو المفروض عربي، لحد ما يرجع عربي صح في مكانه. بضغطة Ctrl+Alt+Z، بدون إنترنت.">
+<meta property="og:title" content="مقلوب — الكلام اللي كتبته بالغلط يرجع عربي صح">
+<meta property="og:description" content="حدد الكلام اللخبطة، اضغط Ctrl+Alt+Z، ويرجع عربي صح في مكانه. أداة ويندوز، مجانية، بدون إنترنت.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root{
+    --paper:#f4eee2; --card:#fbf7ee; --ink:#101614; --ink-2:#4c5551;
+    --rule:#d8d0bd; --orange:#ff4d00; --teal:#12a594;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Segoe UI","Cairo","Noto Sans Arabic",Tahoma,system-ui,-apple-system,sans-serif;
+    font-size:17px; line-height:1.75;
+    background-image:
+      repeating-linear-gradient(to right, rgba(16,22,20,.045) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(to bottom, rgba(16,22,20,.045) 0 1px, transparent 1px 40px);
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;
+       padding:22px 0 18px;border-bottom:1px solid var(--ink)}
+  .brand{display:flex;align-items:baseline;gap:12px}
+  .brand .ar{font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .brand .lat{font-size:11px;letter-spacing:.34em;color:var(--ink-2);font-weight:700}
+  .top nav{display:flex;gap:18px;font-size:14px;color:var(--ink-2)}
+  .top nav a{text-decoration:none;border-bottom:1px solid transparent}
+  .top nav a:hover{border-color:var(--orange);color:var(--ink)}
+  /* hero */
+  .hero{padding:52px 0 10px;display:grid;grid-template-columns:1.35fr .9fr;gap:40px;align-items:start}
+  .kicker{font-size:12.5px;letter-spacing:.14em;color:var(--ink-2);font-weight:700;margin-bottom:14px}
+  h1{font-size:clamp(30px,4.1vw,50px);line-height:1.22;margin:0 0 18px;font-weight:800;letter-spacing:-.8px}
+  h1 em{font-style:normal;color:var(--orange)}
+  .lead{font-size:18.5px;color:var(--ink-2);margin:0 0 26px;max-width:34em}
+  .btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);
+       text-decoration:none;padding:16px 26px;border-radius:2px;font-weight:800;font-size:18px;
+       border:1px solid var(--ink);transition:.15s}
+  .btn:hover{background:var(--orange);border-color:var(--orange)}
+  .btn small{font-weight:600;font-size:12.5px;opacity:.75}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13.5px;color:var(--ink-2)}
+  .meta span::before{content:"·";margin-left:8px;color:var(--rule)}
+  .meta span:first-child::before{content:"";margin:0}
+  /* keycap card */
+  .keycard{background:var(--card);border:1px solid var(--ink);padding:22px}
+  .keycard h3{margin:0 0 4px;font-size:14px;letter-spacing:.05em;color:var(--ink-2);font-weight:700}
+  .keys{display:flex;align-items:center;gap:8px;margin:14px 0 12px;flex-wrap:wrap}
+  .key{border:1px solid var(--ink);border-bottom-width:3px;border-radius:4px;padding:8px 12px;
+       font-weight:800;font-size:15px;background:var(--paper);font-family:ui-monospace,Consolas,monospace}
+  .plus{color:var(--ink-2);font-weight:700}
+  .keycard p{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
+  .sample{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:15px}
+  .sample b{font-family:ui-monospace,Consolas,monospace;font-weight:700;direction:ltr;display:inline-block}
+  .arrow{color:var(--orange);font-weight:800;margin:0 6px}
+  /* sections */
+  section{padding:44px 0;border-top:1px solid var(--rule)}
+  .secnum{font-size:12px;letter-spacing:.16em;color:var(--orange);font-weight:800;margin-bottom:6px}
+  h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 20px;font-weight:800;letter-spacing:-.4px}
+  /* shots */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  figure{margin:0;background:var(--card);border:1px solid var(--ink);padding:0;overflow:hidden}
+  figure img{display:block;width:100%;height:auto}
+  figcaption{font-size:13px;color:var(--ink-2);padding:10px 14px;border-top:1px solid var(--rule);
+             display:flex;justify-content:space-between;gap:10px}
+  figcaption b{color:var(--ink)}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+  .step{border-top:2px solid var(--ink);padding-top:14px}
+  .step .n{font-size:12px;letter-spacing:.14em;color:var(--orange);font-weight:800}
+  .step h4{margin:6px 0 6px;font-size:17px}
+  .step p{margin:0;font-size:14.5px;color:var(--ink-2)}
+  /* callout */
+  .callout{background:var(--card);border:1px solid var(--ink);border-right:6px solid var(--orange);padding:20px 22px;margin:26px 0 0}
+  .callout h4{margin:0 0 8px;font-size:17px}
+  .callout ol{margin:10px 0 0;padding-inline-start:20px}
+  .callout li{margin:4px 0}
+  code{font-family:ui-monospace,Consolas,monospace;background:#00000008;border:1px solid var(--rule);
+       padding:1px 6px;border-radius:3px;font-size:14px;direction:ltr;display:inline-block}
+  /* lists */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px;display:flex;gap:10px}
+  ul.clean li:last-child{border-bottom:0}
+  ul.clean li .tick{color:var(--teal);font-weight:800;flex:0 0 auto}
+  ul.clean li .cross{color:var(--orange);font-weight:800;flex:0 0 auto}
+  /* faq */
+  details{border-bottom:1px solid var(--rule);padding:14px 0}
+  details summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+";color:var(--orange);font-weight:800;margin-left:10px}
+  details[open] summary::before{content:"−"}
+  details p{margin:10px 0 0;color:var(--ink-2);font-size:15px}
+  /* download strip */
+  .dl{background:var(--ink);color:var(--paper);padding:34px 0;margin-top:0}
+  .dl .wrap{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .dl h3{margin:0;font-size:24px;font-weight:800}
+  .dl p{margin:6px 0 0;color:#c9c2b2;font-size:14px}
+  .dl .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .dl .btn:hover{background:var(--orange);color:var(--paper);border-color:var(--orange)}
+  .hash{margin-top:14px;font-size:12px;color:#9d9686;direction:ltr;text-align:right;
+        font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+  footer{padding:28px 0 40px;font-size:13.5px;color:var(--ink-2);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  @media (max-width:820px){
+    .hero{grid-template-columns:1fr;gap:26px}
+    .shots,.steps,.two{grid-template-columns:1fr}
+    .top nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%">
+  <div class="brand"><span class="ar">مقلوب</span><span class="lat">MAQLOUB</span></div>
+  <nav>
+    <a href="#download">التحميل</a>
+    <a href="#how">إزاي بتشتغل</a>
+    <a href="#faq">أسئلة</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">أداة ويندوز · مجانية · بدون إنترنت</div>
+      <h1>كتبت عربي، وطلعت حروف إنجليزي ملخبطة؟ <em>مقلوب</em> بيرجّعها.</h1>
+      <p class="lead">
+        بتكتب بسرعة وإنت فاكر الكيبورد عربي، فتطلع «hdi uhwlm lwv» بدل «ايه عاصمة مصر».
+        حدد الكلام، اضغط الاختصار، ويرجع عربي صح في مكانه — في أي برنامج على ويندوز، مش في المتصفح بس.
+      </p>
+      <a class="btn" href="Maqloub.exe" download>حمّل مقلوب للويندوز <small>2.6 ميجا</small></a>
+      <div class="meta">
+        <span>ويندوز 10 و11 · 64-bit</span>
+        <span>ملف واحد، مفيش تثبيت</span>
+        <span>مفيش نت ومفيش أي حاجة بتتبعت</span>
+      </div>
+    </div>
+
+    <aside class="keycard">
+      <h3>الاختصار</h3>
+      <div class="keys">
+        <span class="key">Ctrl</span><span class="plus">+</span>
+        <span class="key">Alt</span><span class="plus">+</span>
+        <span class="key">Z</span>
+      </div>
+      <p>حدد النص الأول، وبعدين اضغط الاختصار. غلطت في حاجة؟ <code>Ctrl+Z</code> بيرجّع التحويل.</p>
+      <div class="sample">
+        <b>hdi uhwlm lwv</b><span class="arrow">←</span><b style="font-family:inherit;direction:rtl">ايه عاصمة مصر</b>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section id="proof"><div class="wrap">
+  <div class="secnum">01 — من غير كلام</div>
+  <h2>ده اللي بيحصل بالظبط</h2>
+  <div class="shots">
+    <figure>
+      <img src="shot-before.png" alt="مربع بحث جوجل فيه نص ملخبط: hdi uhwlm lwv مع اقتراحات إنجليزي غير مفهومة">
+      <figcaption><b>قبل</b><span>حروف إنجليزي، وجوجل نفسه مش فاهم حاجة</span></figcaption>
+    </figure>
+    <figure>
+      <img src="shot-after.png" alt="نفس المربع بعد التحويل وفيه: ايه عاصمة مصر مع اقتراحات عربي حقيقية">
+      <figcaption><b>بعد</b><span>«ايه عاصمة مصر» باقتراحات عربي حقيقية</span></figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="secnum">02 — الاستخدام</div>
+  <h2>تلات خطوات، وبس</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h4>نزّل وشغّل</h4><p>نزّل الملف، اضغط عليه دبل كليك، وهيظهرلك أيقونة في التراي جنب الساعة. مفيش تثبيت ولا إعدادات.</p></div>
+    <div class="step"><div class="n">02</div><h4>حدد الكلام اللخبطة</h4><p>في أي برنامج: وورد، إكسل، المتصفح، تيليجرام، أي خانة كتابة. <code>Ctrl+A</code> بيحدد الكل.</p></div>
+    <div class="step"><div class="n">03</div><h4>اضغط Ctrl+Alt+Z</h4><p>الكلام يتحول عربي صح في مكانه. لو مش عاجبك، <code>Ctrl+Z</code> بيرجّع اللي كان.</p></div>
+  </div>
+
+  <div class="callout">
+    <h4>ويندوز هيحذّرك أول مرة — ده طبيعي</h4>
+    <p>البرنامج مش موقّع بشهادة رقمية (الشهادة بتتكلف فلوس كل سنة)، فـ ويندوز وChrome وEdge بيعترضوا على أي ملف مش موقّع. مش معناه إن فيه فيروس.</p>
+    <ol>
+      <li>لو المتصفح قال إن الملف ممكن يكون خطر: اختار <code>Keep</code> أو <code>Keep anyway</code>.</li>
+      <li>لما تفتح الملف وويندوز يعرض شاشة زرقاء «Windows protected your PC»: اضغط <code>More info</code> وبعدها <code>Run anyway</code>.</li>
+      <li>لو Windows Defender حذف الملف: افتحه من <code>Protection history</code> واختار <code>Allow</code>، أو استرجع الملف من سلة المحذوفات واسمحله.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="secnum">03 — بصراحة</div>
+  <h2>بيعمل إيه، ومش بيعمل إيه</h2>
+  <div class="two">
+    <ul class="clean">
+      <li><span class="tick">✓</span><span>بيحوّل الحروف على أساس مكانها على الكيبورد العربي (q = ض، h = ا، j = ت ...) وبيرجع الاتجاه التاني كمان: عربي اتكتب على كيبورد إنجليزي.</span></li>
+      <li><span class="tick">✓</span><span>بيحافظ على الأرقام والمسافات وعلامات الترقيم.</span></li>
+      <li><span class="tick">✓</span><span>بيشتغل في أي برنامج فيه خانة كتابة، مش في المتصفح بس.</span></li>
+      <li><span class="tick">✓</span><span>مفيش إنترنت خالص: مفيش سيرفر، مفيش تتبع، ومفيش حرف واحد بيطلع من جهازك.</span></li>
+    </ul>
+    <ul class="clean">
+      <li><span class="cross">✕</span><span>لو النص عربي صح أصلًا، مش بيلمسه.</span></li>
+      <li><span class="cross">✕</span><span>لو النص إنجليزي حقيقي مفهوم، مش بيلمسه.</span></li>
+      <li><span class="cross">✕</span><span>مش بيترجم ولا بيصحّح إملاء. هو بيصلّح الكيبورد، وبس.</span></li>
+      <li><span class="cross">✕</span><span>مش بيشتغل على ويندوز 32-bit، ولا على ماك أو لينكس.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<div class="dl" id="download"><div class="wrap">
+  <div>
+    <h3>حمّل مقلوب</h3>
+    <p>ملف واحد · 2,608,128 بايت · ويندوز 10/11 · مجاني بالكامل</p>
+    <div class="hash">SHA-256: <span>3732b98acd3cd1df4f3a0835c94731e001beefa5c402ec275a40defdca5174d2</span></div>
+  </div>
+  <a class="btn" href="Maqloub.exe" download>حمّل Maqloub.exe</a>
+</div></div>
+
+<section id="faq"><div class="wrap">
+  <div class="secnum">04 — أسئلة</div>
+  <h2>اللي بيتسأل أكتر</h2>
+  <details><summary>البرنامج محتاج إنترنت؟</summary><p>لأ. مفيش أي اتصال بالشبكة، ولا حتى للتحديث. التحويل بيحصل جوه الجهاز.</p></details>
+  <details><summary>اسم الملف جوه البرنامج لسه Arabic Keyboard Fix — ده إيه؟</summary><p>ده الاسم القديم للأداة قبل ما تبقى «مقلوب». عشان الملف نفسه مقفول ومش بيتعدل، الاسم الداخلي في شريط النافذة وفي التراي لسه زي ما هو. اللي بيظهرلك في التراي هو نفسه مقلوب.</p></details>
+  <details><summary>هيشتغل على ويندوز 7 أو 32-bit؟</summary><p>الملف 64-bit. ويندوز 10 و11 64-bit هو اللي مضمون. ويندوز 7 مش متجرب.</p></details>
+  <details><summary>Antivirus أو Defender بيقول إنه مش موقّع. أعمل إيه؟</summary><p>طبيعي، لأن الملف مش موقّع بشهادة مدفوعة. اسمحله من <code>Protection history</code>، أو ضيف مجلد البرنامج للاستثناءات. لو مش مطمن، افحص الملف على VirusTotal بالـ SHA-256 اللي فوق.</p></details>
+  <details><summary>إزاي أشيله من الجهاز؟</summary><p>من أيقونة التراي: كليك يمين ← خروج، وبعدها امسح الملف. لو مختار «تشغيل مع الويندوز»، شيل العلامة الأول.</p></details>
+  <details><summary>الاختصار مش شغال عندي؟</summary><p>غالبًا برنامج تاني واخد <code>Ctrl+Alt+Z</code>. اقفل البرنامج التاني وشغّل مقلوب تاني، وهيسجّل الاختصار. البرنامج بيقولك لو الاختصار مش متاح.</p></details>
+</div></section>
+
+<div class="wrap">
+  <footer>
+    <span>مقلوب · MAQLOUB — أداة صغيرة بتوفّر عليك إعادة كتابة الرسالة من أول وجديد.</span>
+    <span><a href="https://peso-is-here.vercel.app/" target="_blank" rel="noopener">بيسو</a></span>
+  </footer>
+</div>
+
+</body>
+</html>
